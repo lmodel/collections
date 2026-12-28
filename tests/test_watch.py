@@ -202,7 +202,7 @@ def test_an_added_file_is_for_information(watch, tmp_path):
     "error, shown",
     [
         (
-            urllib.error.URLError("Connection refused"),
+            urllib.error.URLError(OSError("Connection refused")),
             "`<urlopen error Connection refused>`",
         ),
         (http.client.IncompleteRead(b"partial"), "`IncompleteRead(7 bytes read)`"),
@@ -220,7 +220,7 @@ def test_a_check_that_could_not_finish(watch, tmp_path, error, shown):
     answers[f"{watch.API}/branches/{watch.PINNED_BRANCH}"] = error
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == (2 if watch._unanswered(error) else 1)
     assert f"**The head check could not finish: {shown}" in text
     assert "- Licence: none that GitHub detects, as at the pin." in text
 
@@ -331,7 +331,7 @@ def test_a_refused_licence_check(watch, tmp_path):
     )
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert (
         "**The licence check could not finish: `HTTP Error 403: Forbidden`.**" in text
     )
@@ -363,3 +363,24 @@ def test_a_file_without_an_ontology_header(watch, tmp_path):
     code, text = _run(watch, tmp_path)
     assert code == 1
     assert "**`collections.owl` names no edition in owl:versionInfo, not 2.0.**" in text
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
