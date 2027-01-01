@@ -1,5 +1,14 @@
 # Change Log
 
+## 2027-01-01
+
+* **Changed**: the validate job now also checks run records under `runs/` with `scripts/knowledge-runs.py check`, and the KTL sidecar pin is named as v0.80.0 (`.lokf/pyproject.toml`), not the stale v0.59.0.
+* **Changed**: Knowledge Release's `pack` job also writes an evidence table of each concept's `generated` and `verified` events, which the concept now names beside the schema copy and the bundle zip.
+* **Changed**: `knowledge-sync.yaml` now runs daily at 04:10 UTC (`cron: "10 4 * * *"`), not only on Mondays.
+* **Changed**: `website/site.toml` now redirects every class and slot address of the retired mkdocs site, not just four `/elements/` addresses; the concept's list of redirects follows.
+* **Changed**: the adapt copy's notes now say `lokf adapt` dropped `iri` for LOKF's own identifier slot, which the concept did not state.
+* **Rewrite**: the workflow now runs six jobs, not four - `apply` separates from `publish`, and `record`/`keep` write a run record to the `knowledge-run-records` branch - and fires daily at 05:17 UTC on the repository's own weekday, gated by `KNOWLEDGE_LIBRARIAN_DAY`, rather than only Mondays at 05:00 UTC; the skill pin is `.lokf/pyproject.toml`'s `ktl` version, not a `TRUST_LADDER_SKILLS_REF` of v0.59.0.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

@@ -28,7 +28,7 @@ sources:
     title: the naming rule
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:17:24Z"
+  at: "2027-01-01T13:49:38Z"
 status: draft
 references:
   - https://w3id.org/lmodel/collections/knowledge/explanations/names-and-iris
@@ -59,7 +59,7 @@ The exact, narrow and broad mappings are those of CO's alignment file, which the
 
 ## As the bundle's domain schema
 
-`project.justfile` passes two roots to `lokf adapt`, `Collection` and `CoElement`, so a concept may be a `Collection`, a `Set`, a `Bag`, a `List` or a `CoElement`. Its comment says that the recipe names both because adapt would take only `CoElement`, the one class with an identifier, and that the items stay plain classes.[^project.justfile] The copy's notes say that `lokf adapt` re-rooted `Collection` and `CoElement` on `lokf:Concept` and renamed nothing.[^lokf-collections.yaml] The `schema :=` line of `.lokf/justfile` and the `[tool.lokf]` table of `.lokf/pyproject.toml` both name the copy.
+`project.justfile` passes two roots to `lokf adapt`, `Collection` and `CoElement`, so a concept may be a `Collection`, a `Set`, a `Bag`, a `List` or a `CoElement`. Its comment says that the recipe names both because adapt would take only `CoElement`, the one class with an identifier, and that the items stay plain classes.[^project.justfile] The copy's notes say that `lokf adapt` re-rooted `Collection` and `CoElement` on `lokf:Concept` and dropped `iri` for LOKF's own identifier slot.[^lokf-collections.yaml] The `schema :=` line of `.lokf/justfile` and the `[tool.lokf]` table of `.lokf/pyproject.toml` both name the copy.
 
 [Names and IRIs](../explanations/names-and-iris.md) says why three names differ from CO's, and [Scope and rules](../explanations/scope-and-rules.md) lists the rules the tests check instead of the validator.
 

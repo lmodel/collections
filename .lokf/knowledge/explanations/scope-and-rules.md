@@ -19,6 +19,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-01T00:10:55Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2027-01-01T13:49:38Z"
 ---
 
 # Scope and rules
