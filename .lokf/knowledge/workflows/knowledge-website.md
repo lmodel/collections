@@ -15,7 +15,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-11-01T00:01:52Z"
+    at: "2027-01-01T13:49:38Z"
 references:
   - https://w3id.org/lmodel/collections/knowledge/services/documentation-site
 ---

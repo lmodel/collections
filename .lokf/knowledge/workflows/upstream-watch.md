@@ -15,6 +15,9 @@ generated:
 status: draft
 references:
   - https://w3id.org/lmodel/collections/knowledge/playbooks/update-upstream-pins
+verified:
+  - by: process:ktl-librarian
+    at: "2027-01-01T13:49:38Z"
 ---
 
 # Upstream watch (upstream-watch.yaml)

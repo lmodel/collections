@@ -11,7 +11,7 @@ sources:
     title: the validate, provenance and attestation jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T12:56:19Z"
+  at: "2027-01-01T13:49:38Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -20,6 +20,6 @@ verified:
 
 # Knowledge Registrar (knowledge-registrar.yaml)
 
-`.github/workflows/knowledge-registrar.yaml` comes from the KTL v0.59.0 sidecar templates. Its `validate` job runs `just lokf-validate`, `just lokf-check-refs` and the conventions script. On a pull request, its `provenance` job checks each new confirmation against the pull request's approvals and signed commits. The `attestation` job, a fallback for a confirmation that neither backs, runs in the Environment `KNOWLEDGE_CURATION_ENVIRONMENT` names.[^knowledge-registrar.yaml]
+`.github/workflows/knowledge-registrar.yaml` comes from the KTL sidecar templates, pinned at v0.80.0 in `.lokf/pyproject.toml`. Its `validate` job runs `just lokf-validate`, `just lokf-check-refs` and the conventions script, then checks any run records under `runs/` with `scripts/knowledge-runs.py check`. On a pull request, its `provenance` job checks each new confirmation against the pull request's approvals and signed commits. The `attestation` job, a fallback for a confirmation that neither backs, runs in the Environment `KNOWLEDGE_CURATION_ENVIRONMENT` names.[^knowledge-registrar.yaml]
 
 [^knowledge-registrar.yaml]: .github/workflows/knowledge-registrar.yaml, the validate, provenance and attestation jobs
